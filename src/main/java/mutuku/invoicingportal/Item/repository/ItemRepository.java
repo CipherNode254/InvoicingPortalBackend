@@ -1,0 +1,15 @@
+package mutuku.invoicingportal.Item.repository;
+
+import mutuku.invoicingportal.Item.entity.Item;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ItemRepository extends JpaRepository<Item, Long> {
+
+    Optional<Item> findByBcNo(String bcNo);
+
+    List<Item> findByBlockedFalseAndDescriptionContainingIgnoreCase(String name, Pageable pageable);
+}
